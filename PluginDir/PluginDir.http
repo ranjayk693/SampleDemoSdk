@@ -1,0 +1,25 @@
+@host = http://localhost:5096
+@email = demo.user@example.com
+# Paste the user's GitHub token (ghu_...) here. Do not commit a real token.
+@token = ghu_REPLACE_ME
+
+### 1. First message: no sessionId -> new session. Copy sessionId from the "session" event.
+POST {{host}}/api/chat
+X-User-Email: {{email}}
+X-GitHub-Token: {{token}}
+Content-Type: application/json
+
+{
+  "message": "Summarize the patient's health record and describe the images in it."
+}
+
+### 2. Next message: same sessionId -> session is resumed
+POST {{host}}/api/chat
+X-User-Email: {{email}}
+X-GitHub-Token: {{token}}
+Content-Type: application/json
+
+{
+  "sessionId": "PASTE_SESSION_ID",
+  "message": "Which lab values are out of range?"
+}

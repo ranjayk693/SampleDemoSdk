@@ -1,0 +1,7 @@
+{
+  "name": "health-records",
+  "version": "1.0.0",
+  "description": "Health Record System: agents and skills for reading patient record PDFs.",
+  "agents": "./agents/",
+  "skills": "./skills/"
+}

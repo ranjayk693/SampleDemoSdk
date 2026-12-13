@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- No PluginDir.exe launcher: Smart App Control blocks unsigned local exes; run via dotnet.exe instead -->
+    <UseAppHost>false</UseAppHost>
+    <!-- GHCP001: experimental Copilot SDK APIs (skills/agents RPC listing) -->
+    <NoWarn>$(NoWarn);GHCP001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GitHub.Copilot.SDK" Version="1.0.26" />
+    <PackageReference Include="PdfPig" Version="0.1.11" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <!-- Plugin (agents, skills, instructions) and the sample PDF are copied next to the binaries. -->
+  <ItemGroup>
+    <None Include="PluginDir\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Files\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Runtime data: per-user Copilot home and session jsonl files. Never compiled/copied. -->
+  <ItemGroup>
+    <Compile Remove="CopilotDir\**" />
+    <Content Remove="CopilotDir\**" />
+    <None Remove="CopilotDir\**" />
+  </ItemGroup>
+
+</Project>
